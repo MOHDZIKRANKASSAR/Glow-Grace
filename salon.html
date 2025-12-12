@@ -1,0 +1,628 @@
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glow & Grace Salon – Luxury Beauty Studio</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* RESET */
+    *{margin:0;padding:0;box-sizing:border-box}
+    html,body{width:100%;margin:0;padding:0;overflow-x:hidden;font-family:"Inter",sans-serif;scroll-behavior:smooth}
+
+    :root{
+      --primary:#E11D48;       /* rose */
+      --secondary:#F97316;     /* warm accent */
+      --bg:#FFF7F7;
+      --text:#111827;
+      --muted:#6B7280;
+      --white:#FFFFFF;
+      --shadow:0 12px 35px rgba(148,27,68,0.18);
+      --shadow-soft:0 8px 25px rgba(148,27,68,0.1);
+      --radius-lg:22px;
+    }
+
+    body{background:var(--bg);color:var(--text);line-height:1.7}
+
+    .scroll-progress{
+      position:fixed;top:0;left:0;height:3px;width:0;
+      background:linear-gradient(90deg,var(--primary),var(--secondary));
+      z-index:1200;
+    }
+
+    /* NAVBAR */
+    .navbar{
+      position:fixed;top:0;left:0;width:100%;
+      background:rgba(255,255,255,0.96);
+      backdrop-filter:blur(18px);
+      box-shadow:0 1px 14px rgba(148,27,68,0.08);
+      z-index:1100;
+    }
+    .nav-container{
+      max-width:1180px;margin:0 auto;
+      padding:.8rem 1.5rem;
+      display:flex;align-items:center;justify-content:space-between;
+    }
+    .logo{
+      display:flex;align-items:center;gap:.5rem;
+      font-weight:800;font-size:1.35rem;text-decoration:none;color:var(--text);
+    }
+    .logo-icon{
+      width:30px;height:30px;border-radius:999px;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      display:flex;align-items:center;justify-content:center;
+      color:#fff;font-size:.9rem;box-shadow:var(--shadow-soft);
+    }
+    .nav-links{display:flex;gap:1.5rem;font-size:.9rem;}
+    .nav-links a{
+      text-decoration:none;color:var(--muted);font-weight:500;
+      position:relative;transition:.25s;
+    }
+    .nav-links a:hover{color:var(--primary);}
+    .nav-links a::after{
+      content:"";position:absolute;left:0;bottom:-5px;height:2px;width:0;
+      background:linear-gradient(90deg,var(--primary),var(--secondary));
+      transition:.25s;
+    }
+    .nav-links a:hover::after{width:100%;}
+    .nav-actions{display:flex;align-items:center;gap:1.1rem;}
+    .btn-outline{
+      padding:.45rem 1.1rem;border-radius:999px;
+      border:1px solid rgba(148,163,184,0.8);
+      background:#fff;font-size:.8rem;font-weight:500;
+      cursor:pointer;transition:.25s;
+    }
+    .btn-outline:hover{border-color:var(--primary);color:var(--primary);}
+    .hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer;}
+    .hamburger span{width:22px;height:2px;border-radius:999px;background:#111;}
+
+    /* GENERAL */
+    main{padding-top:70px;}
+    .container{max-width:1180px;margin:0 auto;padding:0 1.5rem;}
+    section{padding:3.5rem 0;}
+
+    .btn-primary{
+      display:inline-flex;align-items:center;gap:.45rem;
+      background:linear-gradient(135deg,var(--primary),#FB7185);
+      color:#fff;border:none;border-radius:999px;
+      padding:.7rem 1.5rem;font-size:.9rem;font-weight:600;
+      cursor:pointer;box-shadow:var(--shadow-soft);
+      text-decoration:none;transition:.25s;
+    }
+    .btn-primary:hover{transform:translateY(-1px);box-shadow:var(--shadow);}
+
+    .section-head{
+      display:flex;justify-content:space-between;align-items:flex-end;
+      gap:1rem;margin-bottom:1.6rem;flex-wrap:wrap;
+    }
+    .section-head h2{font-size:1.5rem;}
+    .section-head p{font-size:.9rem;color:var(--muted);max-width:380px;}
+
+    /* HERO */
+    .hero{
+      background:radial-gradient(circle at top left,#FFE4E6,#FEF2F2);
+      padding:3.4rem 0 4.2rem;
+    }
+    .hero-grid{
+      display:grid;grid-template-columns:1.1fr 1fr;gap:2.6rem;align-items:center;
+    }
+    .hero-badge{
+      display:inline-flex;align-items:center;gap:.4rem;
+      background:rgba(244,63,94,0.08);color:var(--primary);
+      padding:.25rem .8rem;border-radius:999px;font-size:.7rem;font-weight:600;
+      margin-bottom:.9rem;
+    }
+    .hero-badge i{color:var(--secondary);}
+    .hero h1{font-size:clamp(2.1rem,4vw,2.8rem);line-height:1.2;margin-bottom:.8rem;}
+    .hero p{font-size:.96rem;color:var(--muted);margin-bottom:1.4rem;}
+    .hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.1rem;}
+    .btn-ghost{
+      border:none;background:rgba(15,23,42,0.03);
+      padding:.65rem 1.2rem;border-radius:999px;
+      font-size:.8rem;font-weight:500;
+      display:inline-flex;align-items:center;gap:.4rem;
+      cursor:pointer;color:var(--text);
+    }
+    .hero-meta{font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:1.2rem;}
+    .hero-meta strong{color:var(--text);}
+
+    .hero-card{
+      background:#fff;border-radius:26px;padding:1.3rem 1.3rem;
+      box-shadow:var(--shadow);position:relative;overflow:hidden;
+    }
+    .hero-card h3{font-size:1rem;margin-bottom:.35rem;}
+    .hero-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem;font-size:.7rem;}
+    .hero-tags span{
+      padding:.2rem .6rem;border-radius:999px;background:rgba(244,63,94,0.06);color:var(--primary);font-weight:500;
+    }
+    .slot-row{display:flex;align-items:center;justify-content:space-between;margin-top:.6rem;font-size:.8rem;color:var(--muted);}
+
+    /* SERVICES */
+    .services-grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.4rem;
+    }
+    .service-card{
+      background:#fff;border-radius:var(--radius-lg);padding:1.1rem 1.1rem;
+      box-shadow:var(--shadow-soft);transition:.25s;position:relative;overflow:hidden;
+    }
+    .service-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);}
+    .service-icon{
+      width:34px;height:34px;border-radius:999px;
+      background:rgba(244,63,94,0.08);display:flex;align-items:center;justify-content:center;
+      color:var(--primary);margin-bottom:.4rem;font-size:.9rem;
+    }
+    .service-card h3{font-size:.95rem;margin-bottom:.15rem;}
+    .service-card p{font-size:.8rem;color:var(--muted);}
+    .service-price{margin-top:.5rem;font-size:.86rem;font-weight:600;color:var(--primary);}
+
+    /* PRICING */
+    .pricing-grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;
+    }
+    .plan{
+      background:#fff;border-radius:var(--radius-lg);padding:1.3rem 1.2rem;
+      box-shadow:var(--shadow-soft);position:relative;overflow:hidden;
+    }
+    .plan.featured{border:1px solid rgba(244,63,94,0.6);box-shadow:var(--shadow);}
+    .plan h3{font-size:1rem;margin-bottom:.1rem;}
+    .plan small{font-size:.78rem;color:var(--muted);}
+    .plan-price{font-size:1.5rem;font-weight:800;margin:.7rem 0;}
+    .plan ul{list-style:none;font-size:.8rem;color:var(--muted);display:flex;flex-direction:column;gap:.25rem;margin-bottom:.8rem;}
+    .plan ul li i{color:#22C55E;margin-right:4px;}
+    .plan button{
+      width:100%;border-radius:999px;border:none;
+      padding:.55rem .9rem;font-size:.85rem;font-weight:600;
+      cursor:pointer;background:rgba(15,23,42,0.04);
+    }
+    .plan.featured button{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;}
+
+    /* GALLERY */
+    .gallery-grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;
+    }
+    .gallery-item{
+      height:200px;border-radius:20px;background-position:center;background-size:cover;
+      box-shadow:var(--shadow-soft);position:relative;overflow:hidden;transition:.25s;
+    }
+    .gallery-item::after{
+      content:"";position:absolute;inset:0;
+      background:linear-gradient(to bottom,transparent,rgba(0,0,0,0.25));
+      opacity:0;transition:.25s;
+    }
+    .gallery-item:hover{transform:scale(1.03);}
+    .gallery-item:hover::after{opacity:1;}
+
+    /* TESTIMONIALS */
+    .testi-grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.3rem;
+    }
+    .testi-card{
+      background:#fff;border-radius:18px;padding:1rem 1.1rem;
+      box-shadow:var(--shadow-soft);font-size:.84rem;
+    }
+    .testi-header{display:flex;align-items:center;gap:.7rem;margin-bottom:.4rem;}
+    .avatar{
+      width:32px;height:32px;border-radius:999px;background:#FECACA;
+      display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#7F1D1D;
+    }
+    .testi-name{font-weight:600;font-size:.88rem;}
+    .testi-role{font-size:.72rem;color:var(--muted);}
+
+    /* CONTACT / BOOKING */
+    .contact-grid{
+      display:grid;grid-template-columns:1.05fr 1.2fr;gap:1.6rem;align-items:flex-start;
+    }
+    .contact-card{
+      background:#fff;border-radius:var(--radius-lg);padding:1.2rem 1.2rem;
+      box-shadow:var(--shadow-soft);
+    }
+    .contact-item{display:flex;gap:.75rem;margin-bottom:.8rem;font-size:.84rem;}
+    .contact-item i{
+      width:32px;height:32px;border-radius:12px;
+      background:rgba(244,63,94,0.08);display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:.9rem;
+    }
+    form{
+      background:#fff;border-radius:var(--radius-lg);padding:1.25rem 1.25rem;
+      box-shadow:var(--shadow-soft);
+      display:grid;grid-template-columns:1fr 1fr;gap:.9rem;
+    }
+    form input,form select,form textarea{
+      width:100%;border-radius:12px;border:1px solid #E5E7EB;
+      padding:.6rem .7rem;font-size:.85rem;font-family:inherit;
+      outline:none;transition:.2s;
+    }
+    form textarea{grid-column:1/3;min-height:90px;resize:vertical;}
+    form input:focus,form select:focus,form textarea:focus{
+      border-color:var(--primary);box-shadow:0 0 0 1px rgba(244,63,94,0.25);
+    }
+    form button{grid-column:1/3;justify-content:center;}
+
+    /* FOOTER */
+    footer{
+      background:#111827;color:#9CA3AF;
+      padding:1.1rem 0;margin-top:2.5rem;font-size:.78rem;
+    }
+    .footer-inner{
+      max-width:1180px;margin:0 auto;padding:0 1.5rem;
+      display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width:900px){
+      .hero-grid{grid-template-columns:1fr;gap:2.1rem;}
+      .hero-card{order:-1;}
+      .contact-grid{grid-template-columns:1fr;}
+      form{grid-template-columns:1fr;}
+      form textarea,form button{grid-column:auto;}
+    }
+    @media (max-width:768px){
+      .nav-links{display:none;}
+      .hamburger{display:flex;}
+      .nav-links.mobile-open{
+        position:fixed;top:64px;left:0;right:0;
+        background:#fff;flex-direction:column;align-items:flex-start;
+        padding:.8rem 1.5rem;border-bottom:1px solid #E5E7EB;
+      }
+      .hero{padding-top:3rem;}
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo">
+        <span class="logo-icon"><i class="fas fa-spa"></i></span>
+        Glow &amp; Grace
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Packages</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+          Book Now
+        </button>
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="home">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-badge">
+              <i class="fas fa-sparkles"></i> Luxury unisex salon • Open 7 days
+            </div>
+            <h1>Premium hair &amp; beauty studio for your glow‑up days.</h1>
+            <p>Glow &amp; Grace is a modern boutique salon for hair, skin, nails and makeup. Trained artists, luxury products and a relaxing ambience in the heart of the city.</p>
+            <div class="hero-cta">
+              <a href="#contact" class="btn-primary">
+                <i class="fas fa-calendar-check"></i> Book Appointment
+              </a>
+              <button class="btn-ghost">
+                <i class="fas fa-play-circle"></i> View salon tour
+              </button>
+            </div>
+            <div class="hero-meta">
+              <span><strong>4.9/5</strong> rating from 1,200+ clients</span>
+              <span>Certified L’Oréal &amp; Kerastase partners</span>
+              <span>Special bridal &amp; party packages</span>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <h3>Today’s Highlight Slot</h3>
+            <p style="font-size:.84rem;color:var(--muted);">Get flat 15% off on weekday bookings before 4 PM.</p>
+            <div class="hero-tags">
+              <span>Hair spa</span><span>Global colour</span><span>Signature facial</span>
+            </div>
+            <label style="font-size:.78rem;color:var(--muted);display:block;margin-bottom:.3rem;">Preferred date</label>
+            <input type="date" style="width:100%;border-radius:12px;border:1px solid #E5E7EB;padding:.55rem .7rem;font-size:.82rem;margin-bottom:.7rem;" />
+            <label style="font-size:.78rem;color:var(--muted);display:block;margin-bottom:.3rem;">Time slot</label>
+            <select style="width:100%;border-radius:12px;border:1px solid #E5E7EB;padding:.55rem .7rem;font-size:.82rem;">
+              <option>11:00 AM – 12:00 PM</option>
+              <option>12:00 PM – 1:00 PM</option>
+              <option>3:00 PM – 4:00 PM</option>
+              <option>5:00 PM – 6:00 PM</option>
+              <option>7:00 PM – 8:00 PM</option>
+            </select>
+            <button class="btn-primary" style="width:100%;justify-content:center;margin-top:.8rem;">
+              <i class="fas fa-wand-sparkles"></i> Reserve this slot
+            </button>
+            <div class="slot-row">
+              <span><i class="fas fa-location-dot"></i> Downtown Studio • Sector 21</span>
+              <span><i class="fas fa-clock"></i> Today: 10 AM – 9 PM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Signature salon services</h2>
+            <p>From quick touch‑ups to complete makeovers, choose from carefully designed services for hair, skin, nails and makeup.</p>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-scissors"></i></div>
+            <h3>Haircut &amp; Styling</h3>
+            <p>Precision haircuts, blow‑dries and styling for everyday, party or professional looks.</p>
+            <div class="service-price">Starting from ₹699</div>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-water"></i></div>
+            <h3>Hair Spa &amp; Treatments</h3>
+            <p>Deep conditioning, smoothening and keratin rituals tailored to your hair type.</p>
+            <div class="service-price">Packages from ₹1,899</div>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-face-smile"></i></div>
+            <h3>Skin &amp; Facials</h3>
+            <p>Detan, clean‑ups and advanced facials for bridal, glow and anti‑ageing care.</p>
+            <div class="service-price">Signature facial ₹2,499</div>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-hand-sparkles"></i></div>
+            <h3>Manicure &amp; Pedicure</h3>
+            <p>Spa mani‑pedi, gel polish and cuticle care in ultra‑hygienic cabins.</p>
+            <div class="service-price">Combo from ₹1,299</div>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-spray-can-sparkles"></i></div>
+            <h3>Makeup &amp; Styling</h3>
+            <p>Engagement, bridal and party makeup with HD/airbrush options.</p>
+            <div class="service-price">Bridal from ₹14,999</div>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-eye"></i></div>
+            <h3>Brow &amp; Waxing Bar</h3>
+            <p>Threading, waxing and body polishing using premium products.</p>
+            <div class="service-price">Brow shape ₹199</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING / PACKAGES -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Curated beauty packages</h2>
+            <p>Book pre‑made packages for events, self‑care weekends or bridal rituals and save more.</p>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="plan">
+            <h3>Glow Express</h3>
+            <small>Quick refresh in 90 minutes</small>
+            <div class="plan-price">₹2,999</div>
+            <ul>
+              <li><i class="fas fa-check"></i> Hair spa + blow‑dry</li>
+              <li><i class="fas fa-check"></i> Detan clean‑up</li>
+              <li><i class="fas fa-check"></i> Express mani‑pedi</li>
+            </ul>
+            <button>Book Glow Express</button>
+          </div>
+
+          <div class="plan featured">
+            <h3>Party Ready</h3>
+            <small>Most loved weekend combo</small>
+            <div class="plan-price">₹5,499</div>
+            <ul>
+              <li><i class="fas fa-check"></i> Global hair colour / highlights</li>
+              <li><i class="fas fa-check"></i> HD party makeup &amp; hair styling</li>
+              <li><i class="fas fa-check"></i> Deluxe mani‑pedi</li>
+              <li><i class="fas fa-check"></i> Complimentary brow shaping</li>
+            </ul>
+            <button>Reserve Party Slot</button>
+          </div>
+
+          <div class="plan">
+            <h3>Bridal Journey</h3>
+            <small>Multiple sessions across events</small>
+            <div class="plan-price">₹32,999</div>
+            <ul>
+              <li><i class="fas fa-check"></i> Pre‑bridal skin &amp; hair rituals</li>
+              <li><i class="fas fa-check"></i> Engagement &amp; wedding makeup</li>
+              <li><i class="fas fa-check"></i> Sider makeup for 2 guests</li>
+            </ul>
+            <button>Schedule Consultation</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Salon &amp; makeover gallery</h2>
+            <p>A peek into our space and a few before‑after transformations from recent clients.</p>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80');"></div>
+          <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1559599101-7466fe601f5a?auto=format&fit=crop&w=800&q=80');"></div>
+          <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80');"></div>
+          <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1522336572468-97b06e8ef143?auto=format&fit=crop&w=800&q=80');"></div>
+          <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=80');"></div>
+          <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80');"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Clients who love their glow</h2>
+            <p>Word‑of‑mouth is our biggest marketing. Here’s what regulars say about Glow &amp; Grace.</p>
+          </div>
+        </div>
+
+        <div class="testi-grid">
+          <div class="testi-card">
+            <div class="testi-header">
+              <div class="avatar"><i class="fas fa-user"></i></div>
+              <div>
+                <div class="testi-name">Riya Mehra</div>
+                <div class="testi-role">Bridal client</div>
+              </div>
+            </div>
+            <p>"They handled my entire bridal journey – hair, facials and wedding day look. Everything felt very organised and premium."</p>
+          </div>
+          <div class="testi-card">
+            <div class="testi-header">
+              <div class="avatar"><i class="fas fa-user"></i></div>
+              <div>
+                <div class="testi-name">Aman Verma</div>
+                <div class="testi-role">Monthly haircut member</div>
+              </div>
+            </div>
+            <p>"Super clean salon, polite staff and they actually remember my preferred style. Booking over WhatsApp is quick."</p>
+          </div>
+          <div class="testi-card">
+            <div class="testi-header">
+              <div class="avatar"><i class="fas fa-user"></i></div>
+              <div>
+                <div class="testi-name">Sara Khan</div>
+                <div class="testi-role">Regular for facials</div>
+              </div>
+            </div>
+            <p>"Skin therapists explain every step and product. My glow before functions is always from here now."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / BOOKING -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Book your next appointment</h2>
+            <p>Share a few details and our salon coordinator will confirm your slot over call or WhatsApp.</p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3 style="font-size:1rem;margin-bottom:.7rem;">Salon details</h3>
+            <div class="contact-item">
+              <i class="fas fa-phone"></i>
+              <div>
+                <strong>Call / WhatsApp</strong><br />
+                +91‑98765‑22211
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-location-dot"></i>
+              <div>
+                <strong>Address</strong><br />
+                Glow &amp; Grace Salon<br />
+                2nd Floor, Citywalk Plaza, Sector 21<br />
+                New Delhi – 1100XX
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-clock"></i>
+              <div>
+                <strong>Timings</strong><br />
+                Mon–Fri: 10 AM – 9 PM<br />
+                Sat–Sun: 9 AM – 10 PM
+              </div>
+            </div>
+          </div>
+
+          <form id="bookingForm">
+            <input type="text" placeholder="Full name" required />
+            <input type="tel" placeholder="Mobile number" required />
+            <select required>
+              <option value="">Select service</option>
+              <option>Haircut &amp; styling</option>
+              <option>Colour / highlights</option>
+              <option>Facial / skin ritual</option>
+              <option>Manicure &amp; pedicure</option>
+              <option>Bridal / party makeup</option>
+            </select>
+            <input type="date" required />
+            <textarea placeholder="Preferred time, any notes or occasion (optional)"></textarea>
+            <button type="submit" class="btn-primary">
+              <i class="fas fa-calendar-check"></i> Request booking
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© 2025 Glow &amp; Grace Salon. All rights reserved.</span>
+      <span>Luxury hair &amp; beauty studio for everyday and occasion looks.</span>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.getElementById("navLinks");
+    hamburger.addEventListener("click", () => {
+      navLinks.classList.toggle("mobile-open");
+    });
+
+    // Scroll progress
+    const progress = document.querySelector(".scroll-progress");
+    window.addEventListener("scroll", () => {
+      const h = document.body.scrollHeight - window.innerHeight;
+      const sc = (window.scrollY / h) * 100;
+      progress.style.width = sc + "%";
+    });
+
+    // Smooth scroll for nav
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener("click",e=>{
+        const href=a.getAttribute("href");
+        if(href.length>1){
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({behavior:"smooth"});
+          navLinks.classList.remove("mobile-open");
+        }
+      });
+    });
+
+    // Booking form
+    document.getElementById("bookingForm").addEventListener("submit",e=>{
+      e.preventDefault();
+      alert("Thank you! Your appointment request has been sent. Our team will confirm your slot shortly.");
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
